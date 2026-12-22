@@ -25,14 +25,12 @@
             position: relative;
         }
 
-        /* Animasi Background Gradasi */
         @keyframes gradientBerjalan {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
-        /* Efek Hati & Bunga Melayang di Background */
         .floating-hearts {
             position: fixed;
             top: 0;
@@ -53,22 +51,14 @@
         }
 
         @keyframes naikMelayang {
-            0% {
-                transform: translateY(0) rotate(0deg) scale(0.8);
-                opacity: 0;
-            }
-            20% {
-                opacity: 0.8;
-            }
-            100% {
-                transform: translateY(-110vh) rotate(360deg) scale(1.2);
-                opacity: 0;
-            }
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
         }
 
         .card {
             background: rgba(255, 255, 255, 0.92);
-            max-width: 450px;
+            max-width: 480px;
             width: 100%;
             border-radius: 25px;
             padding: 25px;
@@ -181,6 +171,119 @@
             outline: none;
         }
 
+        /* --- BAGIAN KOMENTAR --- */
+        .comment-section {
+            margin-top: 25px;
+            text-align: left;
+            background: #fff5f8;
+            padding: 18px;
+            border-radius: 18px;
+            border: 1px solid #ffc0d0;
+        }
+
+        .comment-section h2 {
+            font-size: 17px;
+            color: #e84393;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .comment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .comment-form input,
+        .comment-form textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #ffb6c1;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+
+        .comment-form input:focus,
+        .comment-form textarea:focus {
+            border-color: #e84393;
+            box-shadow: 0 0 6px rgba(232, 67, 147, 0.3);
+        }
+
+        .comment-form textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .comment-form button {
+            background: #e84393;
+            color: #fff;
+            border: none;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .comment-form button:hover {
+            background: #c2185b;
+            transform: translateY(-2px);
+        }
+
+        .comment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .comment-item {
+            background: #fff;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border-left: 4px solid #ff6b81;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            animation: pudarNaik 0.5s ease forwards;
+        }
+
+        .comment-item .comment-name {
+            font-weight: bold;
+            color: #e84393;
+            font-size: 14px;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .comment-item .comment-name small {
+            font-weight: normal;
+            color: #999;
+            font-size: 11px;
+        }
+
+        .comment-item .comment-text {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        .no-comment {
+            text-align: center;
+            color: #bbb;
+            font-size: 13px;
+            font-style: italic;
+            padding: 10px 0;
+        }
+
         .footer {
             margin-top: 15px;
             font-size: 13px;
@@ -189,7 +292,6 @@
             animation: pudarNaik 2.5s ease forwards;
         }
 
-        /* Tombol Start Autoplay untuk membuka blokir audio browser */
         #startOverlay {
             position: fixed;
             inset: 0;
@@ -235,7 +337,6 @@
 </head>
 <body>
 
-    <!-- Lapisan Pembuka agar Musik Auto-Play saat pertama buka -->
     <div id="startOverlay" onclick="mulaiWeb()">
         <div class="btn-mulai">
             <span>💌</span> Buka Ucapan & Musik <span>🎵</span>
@@ -243,11 +344,9 @@
         <p>Sentuh / Klik di mana saja untuk membuka</p>
     </div>
 
-    <!-- Animasi Hati Melayang -->
     <div class="floating-hearts" id="floatingHearts"></div>
 
     <div class="card">
-        <!-- FOTO: pastikan nama file di dalam folder images sesuai -->
         <div class="foto-container">
             <img src="images/foto.jpg" alt="Foto Ibu Nia" onerror="this.src='https://via.placeholder.com/450x280/ff9a9e/ffffff?text=Foto+Ibu+Nia'">
         </div>
@@ -264,7 +363,6 @@
             © 2026 AYAHSANDI.
         </p>
 
-        <!-- MUSIC: pastikan nama file di dalam folder music sesuai -->
         <div class="music-box">
             <span>🎵 Musik Sedang Diputar 🎵</span>
             <audio id="musikIbu" controls loop>
@@ -273,13 +371,25 @@
             </audio>
         </div>
 
+        <!-- BAGIAN KOMENTAR -->
+        <div class="comment-section">
+            <h2>💌 Kasih ucapan</h2>
+            <form class="comment-form" onsubmit="tambahKomentar(event)">
+                <input type="text" id="namaPengirim" placeholder="Nama Anda..." required maxlength="30">
+                <textarea id="isiKomentar" placeholder="Tulis ucapan atau komentar..." required maxlength="200"></textarea>
+                <button type="submit">Submit ✨</button>
+            </form>
+            <div class="comment-list" id="daftarKomentar">
+                <!-- Komentar akan muncul di sini -->
+            </div>
+        </div>
+
         <div class="footer">
             ✨ Dengan Penuh Cinta ✨
         </div>
     </div>
 
     <script>
-        // 1. Fungsi membuka overlay dan memutar musik otomatis
         const audio = document.getElementById('musikIbu');
         const overlay = document.getElementById('startOverlay');
 
@@ -288,23 +398,20 @@
                 overlay.classList.add('hidden');
             }).catch((err) => {
                 console.log("Autoplay diblokir atau file musik belum siap:", err);
-                // Tetap sembunyikan overlay meski musik gagal
                 overlay.classList.add('hidden');
             });
         }
 
-        // Coba auto-play langsung saat halaman dimuat (jika browser mengizinkan)
         window.addEventListener('DOMContentLoaded', () => {
             audio.play().then(() => {
-                // Jika berhasil autoplay tanpa klik
                 overlay.classList.add('hidden');
             }).catch(() => {
-                // Jika browser memblokir autoplay, overlay tetap tampil menunggu klik
                 console.log("Menunggu interaksi pengguna untuk memutar musik.");
             });
+            tampilkanKomentar();
         });
 
-        // 2. Membuat animasi hati & bunga melayang di background
+        // Animasi Hati Melayang
         const heartsContainer = document.getElementById('floatingHearts');
         const symbols = ['❤️', '🌸', '💖', '🌷', '💕', '✨'];
         const totalParticles = 18;
@@ -313,21 +420,86 @@
             const particle = document.createElement('div');
             particle.classList.add('heart-particle');
             particle.innerText = symbols[Math.floor(Math.random() * symbols.length)];
-            
-            // Posisi acak horizontal
             particle.style.left = Math.random() * 100 + 'vw';
-            
-            // Ukuran acak
             const size = Math.random() * 15 + 15;
             particle.style.fontSize = size + 'px';
-            
-            // Durasi & delay acak agar tidak berbarengan
-            const duration = Math.random() * 8 + 7; // 7 - 15 detik
+            const duration = Math.random() * 8 + 7;
             const delay = Math.random() * 10;
             particle.style.animationDuration = duration + 's';
             particle.style.animationDelay = delay + 's';
-
             heartsContainer.appendChild(particle);
+        }
+
+        // --- LOGIKA KOMENTAR (localStorage) ---
+        const STORAGE_KEY = 'komentarHariIbuNia';
+
+        function ambilKomentar() {
+            const data = localStorage.getItem(STORAGE_KEY);
+            return data ? JSON.parse(data) : [];
+        }
+
+        function simpanKomentar(list) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        }
+
+        function tambahKomentar(event) {
+            event.preventDefault();
+            const nama = document.getElementById('namaPengirim').value.trim();
+            const isi = document.getElementById('isiKomentar').value.trim();
+            if (!nama || !isi) return;
+
+            const list = ambilKomentar();
+            const waktu = new Date().toLocaleString('id-ID', {
+                day: '2-digit', month: 'short', year: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+
+            list.unshift({ nama, isi, waktu });
+            simpanKomentar(list);
+            document.getElementById('namaPengirim').value = '';
+            document.getElementById('isiKomentar').value = '';
+            tampilkanKomentar();
+        }
+
+        function tampilkanKomentar() {
+            const list = ambilKomentar();
+            const container = document.getElementById('daftarKomentar');
+            container.innerHTML = '';
+
+            if (list.length === 0) {
+                container.innerHTML = '<div class="no-comment">Belum ada ucapan. Jadilah yang pertama! 🌸</div>';
+                return;
+            }
+
+            list.forEach(item => {
+                const div = document.createElement('div');
+                div.classList.add('comment-item');
+
+                const nameDiv = document.createElement('div');
+                nameDiv.classList.add('comment-name');
+                nameDiv.innerHTML = `<span>👤 ${escapeHTML(item.nama)}</span><small>${item.waktu}</small>`;
+
+                const textDiv = document.createElement('div');
+                textDiv.classList.add('comment-text');
+                textDiv.innerHTML = escapeHTML(item.isi);
+
+                div.appendChild(nameDiv);
+                div.appendChild(textDiv);
+                container.appendChild(div);
+            });
+        }
+
+        // Mencegah XSS sederhana
+        function escapeHTML(str) {
+            return str.replace(/[&<>"']/g, function(m) {
+                return {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#039;'
+                }[m];
+            });
         }
     </script>
 
