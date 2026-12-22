@@ -13,30 +13,81 @@
         }
 
         body {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffb6c1 100%);
+            background-size: 200% 200%;
+            animation: gradientBerjalan 10s ease infinite;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animasi Background Gradasi */
+        @keyframes gradientBerjalan {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Efek Hati & Bunga Melayang di Background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-particle {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            animation: naikMelayang linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes naikMelayang {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
         }
 
         .card {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             max-width: 450px;
             width: 100%;
             border-radius: 25px;
             padding: 25px;
             text-align: center;
-            box-shadow: 0 15px 35px rgba(255, 105, 135, 0.3);
+            box-shadow: 0 15px 35px rgba(255, 105, 135, 0.35);
             border: 2px solid #fff;
-            animation: muncul 1.5s ease-in-out;
+            animation: muncul 1.5s ease-in-out, melayangCard 4s ease-in-out infinite alternate;
+            position: relative;
+            z-index: 1;
         }
 
         @keyframes muncul {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(40px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes melayangCard {
+            from { box-shadow: 0 15px 35px rgba(255, 105, 135, 0.3); transform: translateY(0px); }
+            to { box-shadow: 0 25px 45px rgba(255, 105, 135, 0.5); transform: translateY(-6px); }
         }
 
         .foto-container {
@@ -45,61 +96,83 @@
             border-radius: 20px;
             overflow: hidden;
             border: 4px solid #ff6b81;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
             margin-bottom: 20px;
+            position: relative;
+            animation: glowFoto 2.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowFoto {
+            from { box-shadow: 0 0 10px #ff6b81; }
+            to { box-shadow: 0 0 25px #e84393; }
         }
 
         .foto-container img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s;
+            transition: transform 0.6s ease;
         }
 
         .foto-container img:hover {
-            transform: scale(1.05);
+            transform: scale(1.08) rotate(1deg);
         }
 
         h1 {
             color: #e84393;
             font-size: 24px;
             margin-bottom: 10px;
-            line-height: 1.3;
+            line-height: 1.4;
+            animation: pudarNaik 1.5s ease forwards;
         }
 
         .love-icon {
             font-size: 30px;
-            animation: beat 1s infinite alternate;
+            animation: beat 0.8s infinite alternate;
             display: inline-block;
         }
 
         @keyframes beat {
-            to { transform: scale(1.2); }
+            from { transform: scale(1); }
+            to { transform: scale(1.3); }
         }
 
         p {
             color: #555;
             font-size: 15px;
-            line-height: 1.6;
+            line-height: 1.7;
             margin-bottom: 20px;
             font-style: italic;
+            animation: pudarNaik 2s ease forwards;
+        }
+
+        @keyframes pudarNaik {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .music-box {
             margin-top: 15px;
             background: #ffeef2;
-            padding: 12px 15px;
+            padding: 14px 15px;
             border-radius: 15px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            border: 1px dashed #ff6b81;
         }
 
         .music-box span {
             font-size: 13px;
             color: #e84393;
             font-weight: bold;
+            animation: kedipTeks 2s infinite alternate;
+        }
+
+        @keyframes kedipTeks {
+            from { opacity: 0.7; }
+            to { opacity: 1; }
         }
 
         audio {
@@ -113,10 +186,65 @@
             font-size: 13px;
             color: #e84393;
             font-weight: 600;
+            animation: pudarNaik 2.5s ease forwards;
+        }
+
+        /* Tombol Start Autoplay untuk membuka blokir audio browser */
+        #startOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 154, 158, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            cursor: pointer;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #startOverlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #startOverlay .btn-mulai {
+            background: #fff;
+            color: #e84393;
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(232, 67, 147, 0.3);
+            animation: beat 1s infinite alternate;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid #ff6b81;
+        }
+
+        #startOverlay p {
+            color: #fff;
+            margin-top: 15px;
+            font-weight: 500;
+            font-style: normal;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
     </style>
 </head>
 <body>
+
+    <!-- Lapisan Pembuka agar Musik Auto-Play saat pertama buka -->
+    <div id="startOverlay" onclick="mulaiWeb()">
+        <div class="btn-mulai">
+            <span>💌</span> Buka Ucapan & Musik <span>🎵</span>
+        </div>
+        <p>Sentuh / Klik di mana saja untuk membuka</p>
+    </div>
+
+    <!-- Animasi Hati Melayang -->
+    <div class="floating-hearts" id="floatingHearts"></div>
 
     <div class="card">
         <!-- FOTO: pastikan nama file di dalam folder images sesuai -->
@@ -134,8 +262,8 @@
 
         <!-- MUSIC: pastikan nama file di dalam folder music sesuai -->
         <div class="music-box">
-            <span>🎵 Tekan Play untuk Musik 🎵</span>
-            <audio controls autoplay loop>
+            <span>🎵 Musik Sedang Diputar 🎵</span>
+            <audio id="musikIbu" controls loop>
                 <source src="music/lagu.mp3" type="audio/mpeg">
                 Browser Anda tidak mendukung pemutar musik.
             </audio>
@@ -145,6 +273,59 @@
             ✨ Dengan Penuh Cinta ✨
         </div>
     </div>
+
+    <script>
+        // 1. Fungsi membuka overlay dan memutar musik otomatis
+        const audio = document.getElementById('musikIbu');
+        const overlay = document.getElementById('startOverlay');
+
+        function mulaiWeb() {
+            audio.play().then(() => {
+                overlay.classList.add('hidden');
+            }).catch((err) => {
+                console.log("Autoplay diblokir atau file musik belum siap:", err);
+                // Tetap sembunyikan overlay meski musik gagal
+                overlay.classList.add('hidden');
+            });
+        }
+
+        // Coba auto-play langsung saat halaman dimuat (jika browser mengizinkan)
+        window.addEventListener('DOMContentLoaded', () => {
+            audio.play().then(() => {
+                // Jika berhasil autoplay tanpa klik
+                overlay.classList.add('hidden');
+            }).catch(() => {
+                // Jika browser memblokir autoplay, overlay tetap tampil menunggu klik
+                console.log("Menunggu interaksi pengguna untuk memutar musik.");
+            });
+        });
+
+        // 2. Membuat animasi hati & bunga melayang di background
+        const heartsContainer = document.getElementById('floatingHearts');
+        const symbols = ['❤️', '🌸', '💖', '🌷', '💕', '✨'];
+        const totalParticles = 18;
+
+        for (let i = 0; i < totalParticles; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('heart-particle');
+            particle.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            
+            // Posisi acak horizontal
+            particle.style.left = Math.random() * 100 + 'vw';
+            
+            // Ukuran acak
+            const size = Math.random() * 15 + 15;
+            particle.style.fontSize = size + 'px';
+            
+            // Durasi & delay acak agar tidak berbarengan
+            const duration = Math.random() * 8 + 7; // 7 - 15 detik
+            const delay = Math.random() * 10;
+            particle.style.animationDuration = duration + 's';
+            particle.style.animationDelay = delay + 's';
+
+            heartsContainer.appendChild(particle);
+        }
+    </script>
 
 </body>
 </html>
