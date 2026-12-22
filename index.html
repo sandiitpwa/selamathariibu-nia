@@ -171,7 +171,7 @@
             outline: none;
         }
 
-        /* --- BAGIAN KOMENTAR --- */
+        /* --- BAGIAN KOMENTAR DISQUS --- */
         .comment-section {
             margin-top: 25px;
             text-align: left;
@@ -188,100 +188,11 @@
             text-align: center;
         }
 
-        .comment-form {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        .comment-form input,
-        .comment-form textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 10px;
-            border: 1px solid #ffb6c1;
-            font-size: 14px;
-            outline: none;
+        #disqus_thread {
             background: #fff;
-            transition: border 0.3s, box-shadow 0.3s;
-        }
-
-        .comment-form input:focus,
-        .comment-form textarea:focus {
-            border-color: #e84393;
-            box-shadow: 0 0 6px rgba(232, 67, 147, 0.3);
-        }
-
-        .comment-form textarea {
-            resize: vertical;
-            min-height: 70px;
-        }
-
-        .comment-form button {
-            background: #e84393;
-            color: #fff;
-            border: none;
-            padding: 11px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.3s, transform 0.2s;
-        }
-
-        .comment-form button:hover {
-            background: #c2185b;
-            transform: translateY(-2px);
-        }
-
-        .comment-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-height: 250px;
-            overflow-y: auto;
-            padding-right: 4px;
-        }
-
-        .comment-item {
-            background: #fff;
-            padding: 10px 12px;
+            padding: 10px;
             border-radius: 12px;
-            border-left: 4px solid #ff6b81;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-            animation: pudarNaik 0.5s ease forwards;
-        }
-
-        .comment-item .comment-name {
-            font-weight: bold;
-            color: #e84393;
-            font-size: 14px;
-            margin-bottom: 4px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .comment-item .comment-name small {
-            font-weight: normal;
-            color: #999;
-            font-size: 11px;
-        }
-
-        .comment-item .comment-text {
-            color: #555;
-            font-size: 14px;
-            line-height: 1.5;
-            word-wrap: break-word;
-        }
-
-        .no-comment {
-            text-align: center;
-            color: #bbb;
-            font-size: 13px;
-            font-style: italic;
-            padding: 10px 0;
+            min-height: 100px;
         }
 
         .footer {
@@ -371,17 +282,25 @@
             </audio>
         </div>
 
-        <!-- BAGIAN KOMENTAR -->
+        <!-- BAGIAN KOMENTAR DISQUS -->
         <div class="comment-section">
             <h2>💌 Kasih ucapan</h2>
-            <form class="comment-form" onsubmit="tambahKomentar(event)">
-                <input type="text" id="namaPengirim" placeholder="Nama Anda..." required maxlength="30">
-                <textarea id="isiKomentar" placeholder="Tulis ucapan atau komentar..." required maxlength="200"></textarea>
-                <button type="submit">Submit ✨</button>
-            </form>
-            <div class="comment-list" id="daftarKomentar">
-                <!-- Komentar akan muncul di sini -->
-            </div>
+            
+            <div id="disqus_thread"></div>
+            <script>
+                var disqus_config = function () {
+                    this.page.url = "https://sandiitpwa.github.io/birthday-hana/";
+                    this.page.identifier = "birthday-hana-ibu-nia";
+                };
+                
+                (function() {
+                    var d = document, s = d.createElement('script');
+                    s.src = 'https://https-sandiitpwa-github-io-selamathariibu-nia.disqus.com/embed.js';
+                    s.setAttribute('data-timestamp', +new Date());
+                    (d.head || d.body).appendChild(s);
+                })();
+            </script>
+            <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
         </div>
 
         <div class="footer">
@@ -408,7 +327,6 @@
             }).catch(() => {
                 console.log("Menunggu interaksi pengguna untuk memutar musik.");
             });
-            tampilkanKomentar();
         });
 
         // Animasi Hati Melayang
@@ -428,78 +346,6 @@
             particle.style.animationDuration = duration + 's';
             particle.style.animationDelay = delay + 's';
             heartsContainer.appendChild(particle);
-        }
-
-        // --- LOGIKA KOMENTAR (localStorage) ---
-        const STORAGE_KEY = 'komentarHariIbuNia';
-
-        function ambilKomentar() {
-            const data = localStorage.getItem(STORAGE_KEY);
-            return data ? JSON.parse(data) : [];
-        }
-
-        function simpanKomentar(list) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-        }
-
-        function tambahKomentar(event) {
-            event.preventDefault();
-            const nama = document.getElementById('namaPengirim').value.trim();
-            const isi = document.getElementById('isiKomentar').value.trim();
-            if (!nama || !isi) return;
-
-            const list = ambilKomentar();
-            const waktu = new Date().toLocaleString('id-ID', {
-                day: '2-digit', month: 'short', year: 'numeric',
-                hour: '2-digit', minute: '2-digit'
-            });
-
-            list.unshift({ nama, isi, waktu });
-            simpanKomentar(list);
-            document.getElementById('namaPengirim').value = '';
-            document.getElementById('isiKomentar').value = '';
-            tampilkanKomentar();
-        }
-
-        function tampilkanKomentar() {
-            const list = ambilKomentar();
-            const container = document.getElementById('daftarKomentar');
-            container.innerHTML = '';
-
-            if (list.length === 0) {
-                container.innerHTML = '<div class="no-comment">Belum ada ucapan. Jadilah yang pertama! 🌸</div>';
-                return;
-            }
-
-            list.forEach(item => {
-                const div = document.createElement('div');
-                div.classList.add('comment-item');
-
-                const nameDiv = document.createElement('div');
-                nameDiv.classList.add('comment-name');
-                nameDiv.innerHTML = `<span>👤 ${escapeHTML(item.nama)}</span><small>${item.waktu}</small>`;
-
-                const textDiv = document.createElement('div');
-                textDiv.classList.add('comment-text');
-                textDiv.innerHTML = escapeHTML(item.isi);
-
-                div.appendChild(nameDiv);
-                div.appendChild(textDiv);
-                container.appendChild(div);
-            });
-        }
-
-        // Mencegah XSS sederhana
-        function escapeHTML(str) {
-            return str.replace(/[&<>"']/g, function(m) {
-                return {
-                    '&': '&amp;',
-                    '<': '&lt;',
-                    '>': '&gt;',
-                    '"': '&quot;',
-                    "'": '&#039;'
-                }[m];
-            });
         }
     </script>
 
